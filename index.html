@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🌸 LUMINARA 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;height:100%}
+body{font-family:'Tajawal','Amiri',serif;background:linear-gradient(135deg,#FAF0E6 0%,#F5E6D3 50%,#E8D5B7 100%);min-height:100vh;color:#3a2418;position:relative}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(circle at 20% 30%,rgba(212,175,55,0.08) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(114,47,55,0.06) 0%,transparent 50%);pointer-events:none;z-index:0}
+.gold-particles{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden}
+.gold-particle{position:absolute;width:4px;height:4px;background:radial-gradient(circle,#FFD700,#D4AF37);border-radius:50%;animation:floatUp 8s infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(100vh) scale(0);opacity:0}20%{opacity:1}80%{opacity:0.8}100%{transform:translateY(-100px) scale(1);opacity:0}}
+.page{display:none;min-height:100vh;position:relative;z-index:1;padding-bottom:70px}
+.page.active{display:block;animation:pageIn .6s cubic-bezier(.4,0,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.telegram-link{position:fixed;top:12px;left:12px;z-index:999;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#D4AF37,#B8941F);color:#3a2418;text-decoration:none;padding:8px 14px;border-radius:25px;font-size:12px;font-weight:700;box-shadow:0 4px 15px rgba(212,175,55,0.4),0 0 20px rgba(212,175,55,0.2);border:2px solid #FAF0E6;transition:all .3s;animation:tgPulse 2s infinite alternate}
+.telegram-link:hover{transform:scale(1.08);box-shadow:0 6px 25px rgba(212,175,55,0.7)}
+.telegram-link svg{width:18px;height:18px;fill:#3a2418}
+.whatsapp-link{position:fixed;top:12px;right:12px;z-index:999;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#D4AF37,#B8941F);color:#3a2418;text-decoration:none;padding:8px 14px;border-radius:25px;font-size:12px;font-weight:700;box-shadow:0 4px 15px rgba(212,175,55,0.4),0 0 20px rgba(212,175,55,0.2);border:2px solid #FAF0E6;transition:all .3s;animation:tgPulse 2s infinite alternate}
+.whatsapp-link:hover{transform:scale(1.08);box-shadow:0 6px 25px rgba(212,175,55,0.7)}
+.whatsapp-link svg{width:18px;height:18px;fill:#3a2418}
+@keyframes tgPulse{from{box-shadow:0 4px 15px rgba(212,175,55,0.4),0 0 10px rgba(212,175,55,0.1)}to{box-shadow:0 4px 25px rgba(212,175,55,0.7),0 0 25px rgba(212,175,55,0.4)}}
+#welcomePage{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:10px;text-align:center;background:radial-gradient(ellipse at center bottom,#2d1810 0%,#1a0f0a 70%,#0a0604 100%);position:relative;overflow:hidden}
+#welcomePage.active{display:flex !important}
+.stars-bg{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 3s infinite}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+.minaret-container{position:relative;width:120px;height:220px;margin-bottom:5px;perspective:1000px}
+.minaret{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:50px;height:180px;background:linear-gradient(90deg,#8B6F47 0%,#C9A961 30%,#E8D5A8 50%,#C9A961 70%,#8B6F47 100%);clip-path:polygon(30% 0%,70% 0%,85% 100%,15% 100%);box-shadow:inset -10px 0 20px rgba(0,0,0,.3),0 0 30px rgba(212,175,55,0.2);transform-style:preserve-3d}
+.minaret::before{content:'';position:absolute;top:-25px;left:50%;transform:translateX(-50%);width:30px;height:25px;background:linear-gradient(90deg,#8B6F47,#C9A961,#8B6F47);border-radius:50% 50% 20% 20%;box-shadow:0 5px 15px rgba(0,0,0,.3)}
+.minaret::after{content:'';position:absolute;top:-35px;left:50%;transform:translateX(-50%);width:6px;height:15px;background:#C9A961}
+.minaret-top{position:absolute;top:-45px;left:50%;transform:translateX(-50%);width:10px;height:10px;background:radial-gradient(circle,#FFD700,#D4AF37);border-radius:50%;box-shadow:0 0 20px #D4AF37,0 0 40px #D4AF37,0 0 60px #FFA500;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 20px #D4AF37,0 0 40px #D4AF37;transform:translateX(-50%) scale(1)}50%{box-shadow:0 0 30px #FFD700,0 0 60px #FFD700,0 0 80px #FFA500;transform:translateX(-50%) scale(1.3)}}
+.light-beam{position:absolute;top:-45px;left:50%;transform:translateX(-50%);width:200px;height:200px;background:radial-gradient(circle,rgba(255,215,0,0.5) 0%,rgba(255,215,0,0.15) 30%,transparent 70%);border-radius:50%;animation:pulse 3s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{0%,100%{opacity:.7;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.4)}}
+.light-rays{position:absolute;top:-45px;left:50%;transform:translateX(-50%);width:250px;height:250px;pointer-events:none}
+.ray{position:absolute;top:50%;left:50%;width:2px;height:100px;background:linear-gradient(to top,rgba(255,215,0,0.7),transparent);transform-origin:bottom center;animation:rayRotate 10s linear infinite}
+@keyframes rayRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.welcome-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:#D4AF37;text-shadow:0 0 20px rgba(212,175,55,0.5),2px 2px 4px rgba(0,0,0,0.5);margin-bottom:5px;letter-spacing:4px;animation:titleGlow 2s ease-in-out infinite alternate}
+@keyframes titleGlow{from{text-shadow:0 0 20px rgba(212,175,55,0.5),2px 2px 4px rgba(0,0,0,0.5)}to{text-shadow:0 0 30px rgba(255,215,0,0.8),0 0 40px rgba(212,175,55,0.4),2px 2px 4px rgba(0,0,0,0.5)}}
+.welcome-subtitle{font-family:'Amiri',serif;font-size:16px;color:#E8D5A8;margin-bottom:10px;font-style:italic}
+.welcome-desc{color:#C9A961;font-size:14px;margin-bottom:15px;max-width:300px;line-height:1.5}
+.start-btn{background:linear-gradient(135deg,#722F37 0%,#8B3A42 50%,#722F37 100%);color:#FFFFFF;border:3px solid #FFD700;padding:18px 50px;font-size:22px;font-weight:900;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;box-shadow:0 10px 40px rgba(212,175,55,0.6),0 0 60px rgba(212,175,55,0.4),inset 0 1px 0 rgba(255,255,255,0.3);transition:all .3s;position:relative;overflow:hidden;margin-top:10px;letter-spacing:2px;z-index:10;animation:startBtnPulse 2s infinite alternate}
+.start-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,215,0,0.5),transparent);transition:left .6s}
+.start-btn:hover::before{left:100%}
+.start-btn:hover{transform:translateY(-5px) scale(1.08);box-shadow:0 15px 50px rgba(212,175,55,0.8),0 0 80px rgba(255,215,0,0.6);border-color:#FFF}
+.start-btn:active{transform:translateY(-2px) scale(1.02)}
+@keyframes startBtnPulse{0%{transform:scale(1);box-shadow:0 10px 40px rgba(212,175,55,0.6),0 0 60px rgba(212,175,55,0.4)}100%{transform:scale(1.05);box-shadow:0 15px 50px rgba(212,175,55,0.9),0 0 90px rgba(255,215,0,0.7)}}
+.page-header{text-align:center;padding:25px 15px 20px;border-bottom:2px solid rgba(212,175,55,0.3);margin-bottom:20px;background:linear-gradient(180deg,rgba(250,240,230,0.5),transparent)}
+.page-header h1{font-family:'Playfair Display',serif;color:#722F37;font-size:26px;margin-bottom:8px}
+.page-header .ornament{color:#D4AF37;font-size:18px;letter-spacing:10px}
+.category-card{background:linear-gradient(135deg,#FFFFFF 0%,#FAF0E6 100%);border:2px solid #D4AF37;border-radius:15px;padding:22px 18px;margin:12px 15px;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 5px 15px rgba(114,47,55,0.12);transition:all .3s}
+.category-card::before{content:'';position:absolute;top:0;right:0;width:5px;height:100%;background:linear-gradient(180deg,#D4AF37,#722F37)}
+.category-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(114,47,55,0.22);border-color:#722F37}
+.category-icon{display:inline-block;font-size:28px;margin-left:12px;vertical-align:middle}
+.category-name{display:inline-block;vertical-align:middle;font-size:17px;font-weight:700;color:#3a2418;font-family:'Amiri',serif}
+.category-arrow{float:left;color:#D4AF37;font-size:22px;margin-top:6px}
+.category-count{display:block;font-size:12px;color:#8B6F47;margin-top:5px;font-family:'Tajawal',sans-serif}
+.progress-container{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#722F37 0%,#8B3A42 100%);padding:10px 15px;box-shadow:0 3px 10px rgba(0,0,0,0.2);border-bottom:2px solid #D4AF37}
+.progress-bar-bg{background:rgba(0,0,0,0.3);border-radius:10px;height:8px;overflow:hidden;margin-top:8px}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#D4AF37,#FFD700);border-radius:10px;transition:width .5s ease;width:0%}
+.progress-text{color:#D4AF37;font-size:13px;text-align:center;font-weight:700}
+.quiz-title{font-family:'Amiri',serif;font-size:17px;text-align:center;color:#D4AF37;margin-bottom:5px}
+.stats-bar{display:flex;justify-content:space-around;background:rgba(0,0,0,0.2);border-radius:10px;padding:8px 5px;font-size:13px;margin-top:8px}
+.stat{text-align:center;flex:1}
+.stat-label{font-size:11px;opacity:.8;display:block}
+.stat-value{font-size:16px;font-weight:700;color:#D4AF37;display:block;margin-top:2px}
+.question-card{background:#FFFFFF;border-right:5px solid #D4AF37;border-radius:12px;padding:18px 15px;margin:15px;box-shadow:0 3px 10px rgba(114,47,55,0.1);position:relative;transition:all .3s}
+.question-card.answered-correct{border-right-color:#2E7D32;background:linear-gradient(135deg,#FFFFFF 0%,#F1F8E9 100%)}
+.question-card.answered-wrong{border-right-color:#C62828;background:linear-gradient(135deg,#FFFFFF 0%,#FFEBEE 100%)}
+.q-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.q-number{display:inline-block;background:linear-gradient(135deg,#D4AF37,#B8941F);color:#3a2418;min-width:30px;height:30px;border-radius:50%;text-align:center;line-height:30px;font-weight:700;font-size:14px;flex-shrink:0}
+.q-text{display:block;text-align:left;direction:ltr;font-family:'Playfair Display',serif;font-size:16.5px;font-weight:700;color:#3a2418;line-height:1.7}
+.options-list{list-style:none;margin-top:12px}
+.option{background:#FAF0E6;border:2px solid #E8D5B7;border-radius:10px;padding:12px 15px;margin-bottom:8px;cursor:pointer;font-size:15px;font-weight:600;color:#3a2418;transition:all .2s;position:relative;text-align:left;direction:ltr;font-family:'Playfair Display',serif;line-height:1.6}
+.option:hover{background:#F5E6D3;border-color:#D4AF37}
+.option.correct{background:linear-gradient(135deg,#C8E6C9,#A5D6A7);border-color:#2E7D32;color:#1B5E20;font-weight:700}
+.option.wrong{background:linear-gradient(135deg,#FFCDD2,#EF9A9A);border-color:#C62828;color:#B71C1C}
+.option.disabled{pointer-events:none;opacity:.85}
+@keyframes shake{0%,100%{transform:translateX(0)}10%,30%,50%,70%,90%{transform:translateX(-5px)}20%,40%,60%,80%{transform:translateX(5px)}}
+.shake{animation:shake .5s}
+.celebration-3d{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:500;overflow:hidden;perspective:1000px}
+.celeb-item{position:absolute;font-size:30px;opacity:0;transform-style:preserve-3d;will-change:transform,opacity}
+@keyframes explodeUp{0%{transform:translateY(100vh) translateZ(-100px) rotate(0deg) scale(0.2);opacity:0}10%{opacity:1;transform:translateY(80vh) translateZ(0) rotate(45deg) scale(1)}50%{opacity:1;transform:translateY(40vh) translateZ(50px) rotate(180deg) scale(1.1)}100%{transform:translateY(-150px) translateZ(150px) rotate(360deg) scale(0.6);opacity:0}}
+@keyframes flowSide{0%{transform:translateX(-100px) translateY(100vh) rotate(0deg) scale(0.3);opacity:0}15%{opacity:0.9;transform:translateX(0) translateY(70vh) rotate(90deg) scale(1)}50%{opacity:1;transform:translateX(30px) translateY(40vh) rotate(200deg) scale(1.05)}100%{transform:translateX(-20px) translateY(-100px) rotate(400deg) scale(0.5);opacity:0}}
+@keyframes floatGentle{0%{transform:translateY(110vh) translateX(0) rotate(0deg) scale(0.4);opacity:0}20%{opacity:0.85;transform:translateY(80vh) translateX(20px) rotate(60deg) scale(1)}50%{opacity:1;transform:translateY(50vh) translateX(-15px) rotate(180deg) scale(1.1)}80%{opacity:0.7;transform:translateY(20vh) translateX(25px) rotate(300deg) scale(0.9)}100%{transform:translateY(-80px) translateX(0) rotate(360deg) scale(0.4);opacity:0}}
+.results-btn{display:block;margin:20px auto;background:linear-gradient(135deg,#D4AF37 0%,#B8941F 100%);color:#3a2418;border:none;padding:18px 40px;font-size:18px;font-weight:700;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;box-shadow:0 5px 20px rgba(212,175,55,0.4);transition:all .3s}
+.results-btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(212,175,55,0.6)}
+.back-btn{position:fixed;bottom:20px;right:20px;background:linear-gradient(135deg,#722F37,#8B3A42);color:#D4AF37;border:2px solid #D4AF37;width:55px;height:55px;border-radius:50%;font-size:24px;cursor:pointer;z-index:200;box-shadow:0 5px 15px rgba(0,0,0,0.3);transition:all .3s;display:flex;align-items:center;justify-content:center}
+.back-btn:hover{transform:scale(1.1)}
+#resultsPage{padding:30px 20px 80px;text-align:center}
+.results-circle{width:200px;height:200px;margin:30px auto;border-radius:50%;background:conic-gradient(#D4AF37 var(--p,0%),#E8D5B7 0%);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 10px 30px rgba(114,47,55,0.2)}
+.results-circle::before{content:'';position:absolute;width:170px;height:170px;border-radius:50%;background:#FAF0E6}
+.results-score{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:#722F37}
+.results-message{font-family:'Amiri',serif;font-size:20px;color:#3a2418;margin:20px 0;line-height:1.8;padding:0 10px}
+.results-details{background:#FFFFFF;border-radius:15px;padding:20px;margin:20px 0;border:2px solid #D4AF37}
+.detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #E8D5B7;font-size:16px}
+.detail-row:last-child{border-bottom:none}
+.detail-label{color:#722F37;font-weight:700}
+.detail-value{color:#3a2418;font-weight:700}
+.signature{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#722F37,#8B3A42);color:#D4AF37;text-align:center;padding:12px;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;border-top:2px solid #D4AF37;z-index:150;letter-spacing:2px;box-shadow:0 -3px 10px rgba(0,0,0,0.2)}
+.empty-section{background:linear-gradient(135deg,#FAF0E6,#F5E6D3);border:2px dashed #D4AF37;border-radius:15px;padding:30px 20px;margin:12px 15px;text-align:center;color:#8B6F47;font-family:'Amiri',serif;font-size:16px}
+.empty-section .empty-icon{font-size:40px;display:block;margin-bottom:10px}
+/* ===== Modal إعادة البدء ===== */
+.restart-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(114,47,55,0.97);z-index:2000;align-items:center;justify-content:center;padding:20px;animation:modalIn .3s ease}
+.restart-modal.active{display:flex}
+@keyframes modalIn{from{opacity:0}to{opacity:1}}
+.restart-modal-content{background:linear-gradient(135deg,#FAF0E6,#F5E6D3);border-radius:25px;padding:35px 30px;max-width:420px;width:100%;text-align:center;border:3px solid #D4AF37;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:modalPop .4s cubic-bezier(.4,0,.2,1)}
+@keyframes modalPop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.restart-modal-icon{font-size:55px;margin-bottom:10px;display:block}
+.restart-modal-title{color:#722F37;font-family:'Playfair Display',serif;font-size:26px;font-weight:900;margin-bottom:15px}
+.restart-modal-text{color:#3a2418;font-size:17px;margin-bottom:25px;line-height:1.7;font-family:'Tajawal',sans-serif}
+.restart-modal-text strong{color:#C62828;display:block;margin-top:8px;font-size:18px}
+.restart-modal-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.restart-modal-btn{padding:14px 32px;border-radius:30px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .3s;border:2px solid #D4AF37}
+.restart-modal-btn.confirm{background:linear-gradient(135deg,#722F37,#8B3A42);color:#D4AF37}
+.restart-modal-btn.confirm:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(114,47,55,0.5)}
+.restart-modal-btn.cancel{background:#E8D5B7;color:#3a2418}
+.restart-modal-btn.cancel:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.2)}
+</style>
+</head>
+<body>
+<div class="gold-particles" id="goldParticles"></div>
+<a href="https://t.me/Facult3y" target="_blank" class="telegram-link">
+<svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.121.099.154.232.17.325.015.093.034.305.019.471z"/></svg>
+تيليجرام ✨
+</a>
+<a href="https://chat.whatsapp.com/ضع_رابط_الجروب_هنا" target="_blank" class="whatsapp-link">
+<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+واتساب 💬
+</a>
+
+<div id="welcomePage" class="page active">
+<div class="stars-bg" id="starsBg"></div>
+<div class="minaret-container">
+<div class="light-rays" id="lightRays"></div>
+<div class="light-beam"></div>
+<div class="minaret"><div class="minaret-top"></div></div>
+</div>
+<div class="welcome-title">LUMINARA</div>
+<div class="welcome-subtitle">✦✦ 🌸✦✦</div>
+<div class="welcome-desc">مراجعة أطفال ذوي الاحتياجات الخاصة ❤️✅✨<br>أهلاً بك</div>
+<button class="start-btn" onclick="startJourney()">✦ ابدأ الرحلة ✦</button>
+<div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<div id="categoriesPage" class="page">
+<div class="page-header"><h1>📚 اختر القسم</h1><div class="ornament">✦ ❖ ✦</div></div>
+<div id="mainCategories"></div>
+<button class="back-btn" onclick="goBack()">↩</button>
+<div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<div id="subCategoriesPage" class="page">
+<div class="page-header"><h1 id="subPageTitle">الأقسام</h1><div class="ornament">✦ ❖ ✦</div></div>
+<div id="subCategoriesContainer"></div>
+<button class="back-btn" onclick="goBack()">↩</button>
+<div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<div id="quizPage" class="page">
+<div class="progress-container">
+<div class="quiz-title" id="quizTitle">المحاضرة</div>
+<div class="progress-text" id="progressText">0 / 0 — 0%</div>
+<div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+<div class="stats-bar">
+<div class="stat"><span class="stat-label">المتبقية</span><span class="stat-value" id="statRemaining">0</span></div>
+<div class="stat"><span class="stat-label">✓ الصح</span><span class="stat-value" id="statCorrect">0</span></div>
+<div class="stat"><span class="stat-label">✗ الخطأ</span><span class="stat-value" id="statWrong">0</span></div>
+</div>
+</div>
+<div id="questionsContainer"></div>
+<button class="results-btn" id="resultsBtn" style="display:none" onclick="showResults()">✦ اضغط لرؤية النتائج ✦</button>
+<button class="back-btn" onclick="goBack()">↩</button>
+<div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<div id="resultsPage" class="page">
+<div class="page-header"><h1>🏆 النتائج</h1><div class="ornament">✦ ❖ ✦</div></div>
+<div class="results-circle" id="resultsCircle"><div class="results-score" id="resultsScore">0%</div></div>
+<div class="results-message" id="resultsMessage"></div>
+<div class="results-details">
+<div class="detail-row"><span class="detail-label">إجمالي الأسئلة</span><span class="detail-value" id="resTotal">0</span></div>
+<div class="detail-row"><span class="detail-label">الإجابات الصحيحة</span><span class="detail-value" id="resCorrect">0</span></div>
+<div class="detail-row"><span class="detail-label">الإجابات الخاطئة</span><span class="detail-value" id="resWrong">0</span></div>
+<div class="detail-row"><span class="detail-label">النسبة المئوية</span><span class="detail-value" id="resPercent">0%</span></div>
+</div>
+<button class="results-btn" id="reviewBtn" style="display:none; background:linear-gradient(135deg,#C62828,#8B3A42); color:#FFF; border:2px solid #D4AF37" onclick="reviewWrongAnswers()">🔄 مراجعة الأخطاء</button>
+<button class="results-btn" id="backToResultsBtn" style="display:none; background:linear-gradient(135deg,#D4AF37,#B8941F); color:#3a2418; border:2px solid #722F37" onclick="exitReviewMode()">↩ العودة للنتائج</button>
+<button class="results-btn" id="restartQuizBtn" style="display:none; background:linear-gradient(135deg,#722F37,#8B3A42); color:#D4AF37; border:2px solid #D4AF37" onclick="showRestartModal()">🔄 إعادة البدء</button>
+<button class="results-btn" onclick="goBack()" style="background:linear-gradient(135deg,#8B6F47,#C9A961); color:#3a2418; border:2px solid #D4AF37">↩ العودة للأقسام</button>
+<div class="signature">إعداد الــ 🌸 LUMINARA 🌸</div>
+</div>
+
+<!-- ===== Modal إعادة البدء ===== -->
+<div id="restartModal" class="restart-modal">
+<div class="restart-modal-content">
+<span class="restart-modal-icon">⚠️</span>
+<h2 class="restart-modal-title">تأكيد إعادة البدء</h2>
+<p class="restart-modal-text">هل أنت متأكد أنك تريد البدء من جديد؟<br><strong>سيتم مسح جميع إجاباتك</strong></p>
+<div class="restart-modal-buttons">
+<button class="restart-modal-btn confirm" onclick="confirmRestart()">نعم، أعد البدء</button>
+<button class="restart-modal-btn cancel" onclick="closeRestartModal()">إلغاء</button>
+</div>
+</div>
+</div>
+
+<div class="celebration-3d" id="celebration3d"></div>
+
+<script>
+// ============================================
+// 📝 بيانات الأسئلة - أطفال ذوي الاحتياجات الخاصة
+// ============================================
+const questionData = {
+
+general_questions: [
+{q:"One of the following causes of disability during birth:",o:["Effects of forceps delivery","Effects of malnutrition","Effect of endocrine glands","Effects of accident"],a:0},
+{q:"Deficiency of iodine leads to deficiency of:",o:["Thyroxine hormone","Aldosterone hormone","Testosterone hormone","Prolactin hormone"],a:0},
+{q:"Deficiency of vitamin 'A' can cause ___ in children:",o:["Hearing loss","Altered communication","Visual loss","Effect language"],a:2},
+{q:"When children are not properly immunized, they become susceptible to infectious diseases like ___ which can cause hearing impairment:",o:["Mumps","Polio","Rubella","Measles"],a:0},
+{q:"Children with cognitive impairment include the following except:",o:["Mental retardation","Autism","Down syndrome","Cerebral palsy"],a:3},
+{q:"Children with Sensory Alteration include the following except:",o:["Communication impairment","Attention deficit hyperactivity disorder","Hearing impairment","Visual impairment"],a:1},
+{q:"Ideally children should be with other children who have similar needs and not in adult wards unless necessary.",o:["True","False"],a:0},
+{q:"It is important to acknowledge this and treat each in a manner appropriate to their age.",o:["True","False"],a:0},
+{q:"Children with special needs haven't the right to refuse, and be protected from medical treatment the primary purpose of which is research, information or education.",o:["True","False"],a:1},
+{q:"It is not important to maintain the confidentiality for children with special needs.",o:["True","False"],a:1},
+{q:"Special education should be provided to child and parents at each developmental level that meet the individual needs of child.",o:["True","False"],a:0},
+{q:"Children who are handicapped, disabled, or disadvantaged are generally described as being able to cope with the stresses of daily life.",o:["True","False"],a:1}
+],
+
+cerebral_palsy: [
+{q:"___ is a neurologic disability affecting body movement, muscle tone, and posture.",o:["Autism","Mental retardation","Cerebral palsy","Down syndrome"],a:2},
+{q:"Type of cerebral palsy that involves a significant lack of balance and coordination caused by interruption of the messages from the brain is called:",o:["Spastic CP","Ataxic CP","Dyskinetic CP","Mixed CP"],a:1},
+{q:"The most common form of cerebral palsy accounting for over 80% of all CP cases is:",o:["Spastic CP","Ataxic CP","Dyskinetic CP","Mixed CP"],a:0},
+{q:"___ is spastic CP which affects one particular side of the body (left or right) and not the other.",o:["Diplegia","Monoplegia","Quadriplegia","Hemiplegia"],a:3},
+{q:"Most of surgical procedures are design for children with ___.",o:["Dyskinetic CP","Ataxic CP","Spastic CP","Mixed CP"],a:2},
+{q:"Ataxic CP occurring due to damage in the brain ___.",o:["Motor cortex","Cerebellum","Ventricles","Basal ganglia"],a:1}
+],
+
+autism: [
+{q:"___ is a neurodevelopmental disorder characterized by impaired social interaction, verbal and non-verbal communication, and repetitive behavior which adversely affects a child's educational performance.",o:["Mental retardation","Cerebral palsy","Autism","Down syndrome"],a:2},
+{q:"The treatment model that is effective in autism is ___ that is suitable to a student's developmental level of performance areas:",o:["Medical treatment","Educational school program","Surgical treatment","None of the above"],a:1},
+{q:"Psychotherapeutic approaches as comprehensive behavioral therapy have been found to help improve functioning in children with autism.",o:["True","False"],a:0},
+{q:"Children with autism inhibit a variety of repetitive and abnormal behaviors.",o:["True","False"],a:1},
+{q:"Communication is usually severely impaired in children with autism.",o:["True","False"],a:0}
+],
+
+intellectual_disability: [
+{q:"Intellectual functioning is measured by the intelligence quotient (IQ); it is found in intellectual disability below than ___.",o:["100","90","80","70"],a:3},
+{q:"In intellectual disability, significant impairments occur in the skills needed to live independently in these areas as:",o:["Communication","Self-care","Home living","All of the above"],a:3},
+{q:"___ means significantly sub-average general intellectual functioning existing concurrently with deficit in adaptive behaviour.",o:["Intellectual disability","Cerebral palsy","Autism","Down syndrome"],a:0},
+{q:"According to the latest edition of the Diagnostic and Statistical Manual Disorders (DSM-IV), three criteria must be met for a diagnosis of intellectual disability, one of them:",o:["Onset after 18 years","Onset before 18 years","Onset between 4–10 years","Onset between 2–4 years"],a:1},
+{q:"The clinical condition of children with intellectual disability characterized by:",o:["Capable of learning reading and mathematics skills","Can learn self-care and practical skills","Speech delays and academic potential is limited","Delay in motor development, little or no communication skills"],a:2}
+],
+
+adhd: [
+{q:"Children have trouble in paying attention, controlling impulsive behaviors, or being overly active is usually diagnosed with:",o:["Mental retardation","Attention deficit hyperactivity disorder","Autism","Down syndrome"],a:1},
+{q:"The main sign of inattentiveness in children with ADHD is:",o:["Excessive physical movement","Excessive talking","Acting without thinking","Appearing forgetful or losing things"],a:3},
+{q:"The main sign of hyperactivity and impulsiveness in children with ADHD is:",o:["Constantly changing activity or task","Having difficulty organizing tasks","Excessive talking","Having a short attention span"],a:2},
+{q:"The main sign of inattentiveness in children with ADHD is being unable to sit still, especially in calm or quiet surroundings.",o:["True","False"],a:1},
+{q:"Children with ADHD is best treated with a combination of behavior therapy and medication.",o:["True","False"],a:0}
+],
+
+hearing_impairment: [
+{q:"Hearing loss due to problem in the inner ear or the hearing nerves:",o:["Conductive hearing impairment","Sensorineural hearing impairment","Mixed hearing loss","Congenital hearing loss"],a:1},
+{q:"The causes of acquired deafness or hearing loss in children may include the following:",o:["Low birth weight","Birth asphyxia","Severe jaundice during the neonatal period","Chronic ear infections or otitis media"],a:3},
+{q:"Hearing loss due to problem in the outer or middle ear is usually temporary and medically or surgically treatable:",o:["Conductive hearing impairment","Sensorineural hearing impairment","Mixed hearing loss","Congenital hearing loss"],a:0},
+{q:"Children with profound hearing loss can benefit from hearing aids or cochlear implants.",o:["True","False"],a:1},
+{q:"The majority of children with low vision can be helped to function at a higher level with the use of low vision devices.",o:["True","False"],a:0},
+{q:"Children who are hard of hearing need to rely on sign language for communication.",o:["True","False"],a:1},
+{q:"Deafness is defined as the state of being sightless.",o:["True","False"],a:1}
+],
+
+rehabilitation: [
+{q:"___ is achieved by restoring old skills or teaching the patient new skills to adjust to disabilities through adaptive equipment, orthotics, and modification of the patient's home environment.",o:["Physical therapy","Occupational therapy","Psychological therapy","Social therapy"],a:1},
+{q:"___ includes actions to protect against disease and disability.",o:["Primary prevention","Secondary prevention","Tertiary prevention","Rehabilitation"],a:0},
+{q:"___ is a treatment or treatments designed to facilitate the process of recovery from injury, illness, or disease to as normal a condition as possible.",o:["Humanized care","Rehabilitation","Developmental supportive care","Family centered care"],a:1},
+{q:"The child attends counseling sessions, therapies in the evenings, weekends in suitable and available time.",o:["Inpatient rehabilitation","Primary rehabilitation","Outpatient rehabilitation","Secondary rehabilitation"],a:2},
+{q:"One of the basic principles of rehabilitation is to start with higher level activities.",o:["True","False"],a:1},
+{q:"The purpose of rehabilitation is to restore some or all of the patient's physical, sensory, and mental capabilities that were lost due to injury, illness, or disease.",o:["True","False"],a:0}
+],
+
+visual_impairment: [
+{q:"Legal blind is defined as:",o:["20/70","20/200","20/400","20/20"],a:1},
+{q:"Total blind means:",o:["Complete no vision","20/70","20/200","20/400"],a:0},
+{q:"A person who cannot see close objects clearly has:",o:["Myopia","Hyperopia","Astigmatism","Presbyopia"],a:1},
+{q:"A person who cannot see distant objects clearly has:",o:["Hyperopia","Myopia","Presbyopia","Legal blind"],a:1},
+{q:"Moderate vision usually ranges between:",o:["20/20 – 20/70","20/70 – 20/400","20/400 – 20/1000","20/200 – 20/400"],a:1},
+{q:"The most common test to measure visual acuity is:",o:["Ishihara chart","Snellen chart","Tonometry","Ophthalmoscope"],a:1},
+{q:"Hyperopia makes distant objects appear blurry.",o:["True","False"],a:1},
+{q:"Myopia allows a person to see close objects clearly.",o:["True","False"],a:0},
+{q:"Legal blind = vision less than 20/200.",o:["True","False"],a:0},
+{q:"Total blind = vision less than 20/400 or complete vision loss.",o:["True","False"],a:0},
+{q:"Snellen chart is used to measure intraocular pressure.",o:["True","False"],a:1}
+],
+
+midterm_2026: [
+{q:"___ is the consequence of an impairment.",o:["Disability","Handicap","Impairment","Disorder"],a:0},
+{q:"The treatment model that is effective in autism:",o:["Medication alone","Educational school program","Isolation","Surgery"],a:1},
+{q:"Communication is usually severely impaired in children with ___.",o:["Dyslexia","Enuresis","Autism","Asthma"],a:2},
+{q:"When children are not properly immunized, they become susceptible to infectious diseases like ___ which can cause hearing impairment.",o:["Mumps","Rubella","Measles","Polio"],a:0},
+{q:"___ is a neurodevelopmental disorder characterized by impaired social interaction.",o:["Schizophrenia","Autism","Phobia","Conduct disorder"],a:1},
+{q:"One of the following is a Behavioral or Emotional disorder:",o:["Myopia","Scoliosis","Attention deficit hyperactivity disorder","Clubfoot"],a:2},
+{q:"One of the following causes of Autism in a child:",o:["Genetic factors","Prenatal/perinatal factors","Neurobiological differences","All of the above"],a:3},
+{q:"Deficiency of vitamin 'A' can cause ___ in children.",o:["Rickets","Scurvy","Visual loss","Beriberi"],a:2},
+{q:"Deficiency of iodine leads to deficiency of:",o:["Thyroxine hormone","Insulin","Cortisol","Melatonin"],a:0},
+{q:"One of the following treatments for ASD:",o:["Special education","Behavior modification","Social skills therapies","All of the above"],a:3},
+{q:"Children with Sensory Alteration include the following except:",o:["Hearing impairment","Visual impairment","Attention deficit hyperactivity disorder","Communication disorder"],a:2},
+{q:"One of the following causes of disability during birth:",o:["Effects of forceps delivery","Congenital rubella","Post-meningitis deafness","Lead poisoning"],a:0},
+{q:"Children with cognitive impairment include the following except:",o:["Mental retardation","Down syndrome","Cerebral palsy","Autism"],a:2},
+{q:"It is important to acknowledge and treat children with special needs each in a manner appropriate to their:",o:["Age","Income","Height","Nationality"],a:0},
+{q:"Symptoms of autism can show up during a child's first ___ years of life.",o:["1 year","2 years","3 years","5 years"],a:2}
+],
+
+midterm_2025_2026: [
+{q:"Most of surgical procedures are designed for children with",o:["Mixed CP","Spastic CP","Ataxic CP","Dyskinetic CP"],a:1},
+{q:"Children with cognitive impairment include the following except",o:["Mental retardation","Autism","Down syndrome","Cerebral palsy"],a:3},
+{q:"___ is a neurologic disability affecting body movement, muscle tone, and posture",o:["Down syndrome","Autism","Cerebral palsy","Mental retardation"],a:2},
+{q:"Ideally, children should be with other children who have similar needs and not in adult wards unless necessary",o:["True","False"],a:0},
+{q:"When children are not properly immunized, they become susceptible to infectious diseases like ___ which can cause hearing impairment",o:["Mumps","Polio","Rubella","Measles"],a:0},
+{q:"Type of cerebral palsy that involves a significant lack of balance and coordination",o:["Spastic CP","Mixed CP","Dyskinetic CP","Ataxic CP"],a:3},
+{q:"The most common form of cerebral palsy accounting for over 80% of all CP cases is",o:["Dyskinetic CP","Spastic CP","Ataxic CP","Mixed CP"],a:1},
+{q:"Deficiency of vitamin A can cause",o:["Effect language","Altered communication","Hearing loss","Visual loss"],a:3},
+{q:"___ is spastic CP which affects one particular side of the body",o:["Diplegia","Hemiplegia","Quadriplegia","Monoplegia"],a:1},
+{q:"Children with special needs haven't the right to refuse medical treatment used only for research or education",o:["True","False"],a:1}
+],
+
+quiz_1: [
+{q:"Children with cognitive impairment include the following except",o:["Mental retardation","Autism","Down syndrome","Cerebral palsy"],a:3},
+{q:"Most of surgical procedures are design for children with ...",o:["Dyskinetic CP","Ataxic CP","Spastic CP","Mixed CP"],a:2},
+{q:"Type of cerebral palsy that involves a significant lack of balance and coordination caused by interruption of the messages from the brain is called:",o:["Spastic CP","Dyskinetic CP","Ataxic CP","Mixed CP"],a:2},
+{q:"When children are not properly immunized they becomes susceptible to infectious diseases like ___ which can cause hearing impairment",o:["Mumps","Polio","Rubella","Measles"],a:0},
+{q:"___ is a neurologic disability affecting body movement, muscle tone, and posture.",o:["Autism","Down syndrome","Cerebral palsy","Mental retardation"],a:2},
+{q:"Children with special needs haven't the right to refuse, and be protected from medical treatment the primary purpose of which is research, information or education",o:["True","False"],a:1},
+{q:"Ideally children should be with other children who have similar needs and not in adult wards unless necessary",o:["True","False"],a:0},
+{q:"Deficiency of vitamin 'A' can cause ___ in children",o:["Visual loss","Hearing loss","Altered Communication","Effect language"],a:0},
+{q:"___ is spastic CP which affects one particular side of the body (left or right) and not the other.",o:["Diplegia","Quadriplegia","Monoplegia","Hemiplegia"],a:3},
+{q:"The most common form of cerebral palsy accounting for over 80% of all CP cases is:",o:["Dyskinetic CP","Ataxic CP","Spastic CP","Mixed CP"],a:2}
+],
+  quiz_2: [
+{q:"..... Communication is usually severely impaired in children",o:["Cerebral palsy","Attention deficit hyperactivity disorder","Autism","Cataract"],a:2},
+{q:"Deficiency of iodine leads to deficiency of",o:["Thyroxine hormone","Aldosterone hormone","Testosterone hormone","Prolactin hormone"],a:0},
+{q:"When children are not properly immunized, they become susceptible to infectious diseases like .......... which can cause hearing impairment",o:["Mumps","Polio","Rubella","Measles"],a:0},
+{q:"Symptoms of autism can show up during a child's first .......... years of life",o:["2","3","4","5"],a:1},
+{q:"Deficiency of vitamin 'A' can cause .......... in children",o:["Hearing loss","Altered Communication","Visual loss","Effect language"],a:2}
+],
+
+// ===== أسئلة مهمة (تجميعات سابقة MCQ + T/F + إعادة الميدترم مدمجين) =====
+important_questions: [
+// --- MCQ تجميعات سابقة ---
+{q:"Children with cognitive impairment include the following except",o:["mental retardation","Autism","Down syndrome","Cerebral palsy"],a:3},
+{q:"Most of surgical procedures are design for children with ...",o:["Dyskinetic CP","Ataxic CP","Spastic CP","Mixed CP"],a:2},
+{q:"Type of cerebral palsy that involves a significant lack of balance and coordination caused by interruption of the messages from the brain is called:",o:["Spastic CP","Dyskinetic CP","Ataxic CP","Mixed CP"],a:2},
+{q:"When children are not properly immunized they becomes susceptible to infectious diseases like ... which can cause hearing impairment",o:["Mumps","Polio","Rubella","Measles"],a:0},
+{q:"... is a neurologic disability affecting body movement, muscle tone, and posture.",o:["Autism","Down syndrome","Cerebral palsy","Mental retardation"],a:2},
+{q:"Deficiency of vitamin 'A' can cause ... In children",o:["Visual loss","Hearing loss","Altered Communication","Effect language"],a:0},
+{q:"... is spastic CP which affects one particular side of the body (left or right) and not the other.",o:["Diplegia","Quadriplegia","Monoplegia","Hemiplegia"],a:3},
+{q:"The most common form of cerebral palsy accounting for over 80% of all CP cases is:",o:["Dyskinetic CP","Ataxic CP","Spastic CP","Mixed CP"],a:2},
+{q:"One of the following causes of disability during birth",o:["Effects of forceps delivery","Effect of endocrine glands","Effects of Malnutrition","Effects of Accident"],a:0},
+{q:"Deficiency of iodine leads to deficiency of",o:["Thyroxine hormone","Testosterone hormone","Aldosterone hormone","Prolactin hormone"],a:0},
+{q:"Children with Sensory Alteration include the following except",o:["Communication Impairment","Attention deficit hyperactivity disorder","Hearing Impairment","Visual Impairment"],a:1},
+{q:"Intellectual functioning is measured by the intelligence quotient (IQ), it is found in mental retardation below than ...",o:["100","90","80","70"],a:3},
+{q:"In mental retardation a significant impairments in the skills needed to live independently in these areas as:",o:["Communication","Home living","Self-care","All of the above"],a:3},
+{q:"... is a developmental disability that first appears in children under the age of 18, which the level of intellectual functioning is under 70",o:["Mental retardation","Cerebral palsy","Autism","Down syndrome"],a:0},
+{q:"According to the latest edition of the Diagnostic and Statistical Manual Disorders (DSM-IV), three criteria must be met for a diagnosis of mental retardation, one of them:",o:["Onset after 18 years","Onset before 18 years","Onset between 4-10 years","Onset between 2-4 years"],a:1},
+{q:"The clinical condition of children with moderate mental retardation characterized by:",o:["Capable of learning reading and mathematics skills","Can learn self-care and practical skills","Speech delays and academic potential is limited","Delay in motor development, little or no communication skills"],a:1},
+{q:"... is a neurodevelopmental disorder characterized by impaired social interaction, verbal and non-verbal communication, and repetitive behavior which adversely affects a child's educational performance.",o:["Mental retardation","Cerebral palsy","Autism","Down syndrome"],a:2},
+{q:"The treatment model that is effective in autism is ... that is suitable to a student's developmental level of performance areas as:",o:["Medical treatment","Educational school program","Surgical treatment","None of the above"],a:1},
+{q:"... is a genetic condition in which a child is born with an extra full or partial copy of the chromosome 21",o:["Mental retardation","Cerebral palsy","Autism","Down syndrome"],a:3},
+{q:"A condition that characterized by present of extra chromosome 21 genes, which are attached to another chromosome (usually chromosome 14) This is called",o:["Translocation","Trisomy 21","Mosaicism","Cerebral palsy"],a:0},
+{q:"Is the rarest type of Down syndrome, some cells contains the usual 46 chromosomes, and some contain 47. The extra chromosome in these cases is chromosome 21 is called:",o:["Translocation","Trisomy 21","Mosaicism","Autism"],a:2},
+{q:"Children have trouble in paying attention, controlling impulsive behaviors, or be overly active is usually diagnosed with:",o:["Mental retardation","Attention deficit hyperactivity disorder","Autism","Down syndrome"],a:1},
+{q:"The main sign of inattentiveness in children with ADHD is:",o:["Excessive physical movement","Excessive talking","Acting without thinking","Appearing forgetful or losing things"],a:3},
+{q:"The main sign of hyperactivity and impulsiveness in children with ADHD is:",o:["Constantly changing activity or task","Having difficulty organizing tasks","Excessive talking","Having a short attention span"],a:2},
+{q:"Hearing loss due to problem in the inner ear or the hearing nerves.",o:["Conductive hearing impairment","Sensorineural hearing impairment","Mixed hearing loss","Congenital hearing loss"],a:1},
+{q:"The causes of acquired deafness or hearing loss in children may include the following:",o:["Low birth weight","Birth asphyxia","Severe jaundice during the neonatal period","Chronic ear infections or otitis media"],a:3},
+{q:"Hearing loss due to problem in the outer or middle ear usually temporary and is often medically or surgically treatable.",o:["Conductive hearing impairment","Sensorineural hearing impairment","Mixed hearing loss","Congenital hearing loss"],a:0},
+// --- T/F تجميعات سابقة ---
+{q:"Children with special needs haven't the right to refuse, and be protected from medical treatment the primary purpose of which is research, information or education",o:["True","False"],a:1},
+{q:"Ideally children should be with other children who have similar needs and not in adult wards unless necessary",o:["True","False"],a:0},
+{q:"It is important to acknowledge this and treat each in a manner appropriate to their age.",o:["True","False"],a:0},
+{q:"It is not important to maintain the confidentiality for children with special needs.",o:["True","False"],a:1},
+{q:"Special education should be provided to child and parents at each developmental level that meet the individual needs of child.",o:["True","False"],a:0},
+{q:"Children who are handicapped, disabled, or disadvantaged are generally described as being able to cope with the stresses of daily life",o:["True","False"],a:1},
+{q:"Psychotherapeutic approaches as comprehensive behavioral therapy have been found to help improve functioning in children with autism.",o:["True","False"],a:0},
+{q:"Children with autism inhibit a variety of repetitive and abnormal behaviors.",o:["True","False"],a:1},
+{q:"Communication is usually severely impaired in children with autism.",o:["True","False"],a:0},
+{q:"Most children with Down syndrome have mild or moderate intellectual disability.",o:["True","False"],a:0},
+{q:"Down syndrome usually associated with thyroid problems as hyperthyroidism.",o:["True","False"],a:1},
+{q:"The main sign of inattentiveness in children with ADHD is being unable to sit still, especially in calm or quiet surroundings.",o:["True","False"],a:1},
+{q:"Children with ADHD is best treated with a combination of behavior therapy and medication.",o:["True","False"],a:0},
+{q:"Children with profound hearing loss can benefit from hearing aids or cochlear implants.",o:["True","False"],a:1},
+{q:"The majority of children with low vision can be helped to function at a higher level with the use of low vision devices.",o:["True","False"],a:0},
+{q:"Children who are hard of hearing need to rely on sign language for communication.",o:["True","False"],a:1},
+{q:"Deafness is defined as the state of being sightless",o:["True","False"],a:1},
+// --- إعادة الميدترم 26 ---
+{q:"Which behavior is commonly observed in children with autism?",o:["Repetitive hand flapping","Excessive social interaction","Advanced social communication","Frequent smiling at strangers"],a:0}
+]
+
+};
+
+// ============================================
+// 📂 هيكل الأقسام
+// ============================================
+const categories = [
+{id:"lectures",name:"محاضرات المنهج",icon:"📚",subs:[
+{id:"general_questions",name:"أسئلة عامة عن الإعاقة",count:questionData.general_questions.length},
+{id:"cerebral_palsy",name:"الشلل الدماغي (Cerebral Palsy)",count:questionData.cerebral_palsy.length},
+{id:"autism",name:"التوحد (Autism)",count:questionData.autism.length},
+{id:"intellectual_disability",name:"الإعاقة الفكرية (Intellectual Disability)",count:questionData.intellectual_disability.length},
+{id:"adhd",name:"ADHD (فرط الحركة وتشتت الانتباه)",count:questionData.adhd.length},
+{id:"hearing_impairment",name:"ضعف السمع (Hearing Impairment)",count:questionData.hearing_impairment.length},
+{id:"rehabilitation",name:"إعادة التأهيل (Rehabilitation)",count:questionData.rehabilitation.length},
+{id:"visual_impairment",name:"ضعف الإبصار (أسئلة مهمة)",count:questionData.visual_impairment.length}
+]},
+{id:"exams",name:"الامتحانات",icon:"📝",subs:[
+{id:"midterm_2026",name:"ميدترم 2027",count:questionData.midterm_2026.length},
+{id:"midterm_2025_2026",name:"ميدترم 2025-2026",count:questionData.midterm_2025_2026.length},
+{id:"quiz_1",name:"كويز 2026",count:questionData.quiz_1.length},
+{id:"quiz_2",name:"كويز 2027",count:questionData.quiz_2.length}
+]},
+  
+{id:"important",name:"أسئلة مهمة",icon:"⭐",subs:[
+{id:"important_questions",name:"تجميعات السنوات السابقة (MCQ + T/F + إعادة)",count:questionData.important_questions.length}
+]}
+];
+
+let pageHistory = ['welcomePage'];
+let currentQuiz = null;
+let correctCount = 0;
+let wrongCount = 0;
+let answeredCount = 0;
+let wrongAnswers = []; // أرقام الأسئلة الغلط
+let originalQuestions = null; // حفظ الأسئلة الأصلية للمراجعة
+let isReviewMode = false;
+let savedStats = null; // حفظ الإحصائيات عند الدخول للمراجعة
+
+function createStars(){
+const bg=document.getElementById('starsBg');
+for(let i=0;i<80;i++){
+const s=document.createElement('div');
+s.className='star';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.animationDelay=Math.random()*3+'s';
+s.style.width=s.style.height=(Math.random()*2+1)+'px';
+bg.appendChild(s);
+}}
+
+function createRays(){
+const rc=document.getElementById('lightRays');
+for(let i=0;i<12;i++){
+const r=document.createElement('div');
+r.className='ray';
+r.style.transform=`rotate(${i*30}deg)`;
+r.style.animationDelay=`${i*0.3}s`;
+rc.appendChild(r);
+}}
+
+function createGoldParticles(){
+const c=document.getElementById('goldParticles');
+for(let i=0;i<20;i++){
+const p=document.createElement('div');
+p.className='gold-particle';
+p.style.left=Math.random()*100+'%';
+p.style.animationDelay=Math.random()*8+'s';
+p.style.animationDuration=(Math.random()*4+6)+'s';
+p.style.width=p.style.height=(Math.random()*3+2)+'px';
+c.appendChild(p);
+}}
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+pageHistory.push(id);
+window.scrollTo({top:0,behavior:'instant'});
+document.documentElement.scrollTop=0;
+document.body.scrollTop=0;
+}
+
+function goBack(){
+if(pageHistory.length>1){
+pageHistory.pop();
+const prev=pageHistory[pageHistory.length-1];
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(prev).classList.add('active');
+window.scrollTo({top:0,behavior:'instant'});
+document.documentElement.scrollTop=0;
+document.body.scrollTop=0;
+}}
+
+function startJourney(){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('categoriesPage').classList.add('active');
+pageHistory=['welcomePage','categoriesPage'];
+window.scrollTo(0,0);
+document.documentElement.scrollTop=0;
+document.body.scrollTop=0;
+}
+
+function renderMainCategories(){
+const c=document.getElementById('mainCategories');
+c.innerHTML='';
+categories.forEach(cat=>{
+const d=document.createElement('div');
+d.className='category-card';
+d.innerHTML=`<span class="category-icon">${cat.icon}</span><span class="category-name">${cat.name}</span><span class="category-arrow">◀</span>`;
+d.onclick=()=>openSubCategories(cat);
+c.appendChild(d);
+})}
+
+function openSubCategories(cat){
+document.getElementById('subPageTitle').textContent=cat.name;
+const c=document.getElementById('subCategoriesContainer');
+c.innerHTML='';
+cat.subs.forEach(sub=>{
+const qs=questionData[sub.id];
+if(!qs || qs.length===0){
+const d=document.createElement('div');
+d.className='empty-section';
+d.innerHTML=`<span class="empty-icon">📭</span>${sub.name}<br><small>قريباً... ضيفي الأسئلة في الكود</small>`;
+c.appendChild(d);
+}else{
+const d=document.createElement('div');
+d.className='category-card';
+d.innerHTML=`<span class="category-icon">📄</span><span class="category-name">${sub.name}</span><span class="category-count">${qs.length} سؤال</span><span class="category-arrow">◀</span>`;
+d.onclick=()=>startQuiz(sub.id,sub.name);
+c.appendChild(d);
+}
+});
+showPage('subCategoriesPage');
+}
+
+function startQuiz(dataId,title){
+const qs=questionData[dataId];
+if(!qs||qs.length===0){
+alert('لا توجد أسئلة متاحة حالياً في هذا القسم!');
+return;
+}
+currentQuiz={questions:qs,total:qs.length,title:title};
+correctCount=0;wrongCount=0;answeredCount=0;
+wrongAnswers=[];
+originalQuestions=null;
+isReviewMode=false;
+savedStats=null;
+document.getElementById('quizTitle').textContent=title;
+updateStats();
+updateProgress();
+renderQuestions(qs);
+document.getElementById('resultsBtn').style.display='none';
+showPage('quizPage');
+}
+
+function updateStats(){
+const rem=currentQuiz.total-answeredCount;
+document.getElementById('statRemaining').textContent=rem;
+document.getElementById('statCorrect').textContent=correctCount;
+document.getElementById('statWrong').textContent=wrongCount;
+}
+
+function updateProgress(){
+const pct=Math.round((answeredCount/currentQuiz.total)*100);
+document.getElementById('progressText').textContent=`${answeredCount} / ${currentQuiz.total} — ${pct}%`;
+document.getElementById('progressBar').style.width=pct+'%';
+}
+
+function renderQuestions(qs){
+const c=document.getElementById('questionsContainer');
+c.innerHTML='';
+qs.forEach((q,i)=>{
+const card=document.createElement('div');
+card.className='question-card';
+card.id='qcard-'+i;
+let optsHtml='<ul class="options-list">';
+q.o.forEach((opt,j)=>{
+optsHtml+=`<li class="option" id="opt-${i}-${j}" onclick="selectAnswer(${i},${j})">${String.fromCharCode(65+j)}) ${opt}</li>`;
+});
+optsHtml+='</ul>';
+card.innerHTML=`<div class="q-head"><span class="q-number">${i+1}</span><span class="q-text">${q.q}</span></div>${optsHtml}`;
+c.appendChild(card);
+})}
+
+function selectAnswer(qIdx,optIdx){
+const q=currentQuiz.questions[qIdx];
+const card=document.getElementById('qcard-'+qIdx);
+if(card.classList.contains('answered-correct')||card.classList.contains('answered-wrong'))return;
+const options=card.querySelectorAll('.option');
+options.forEach(o=>o.classList.add('disabled'));
+
+// تحديد الـ index الفعلي للتتبع (في وضع المراجعة نستخدم originalIndex)
+const idxToTrack = (isReviewMode && q.originalIndex !== undefined) ? q.originalIndex : qIdx;
+
+if(optIdx===q.a){
+card.classList.add('answered-correct');
+document.getElementById('opt-'+qIdx+'-'+optIdx).classList.add('correct');
+correctCount++;
+// نشيل من wrongAnswers لو كان موجود
+wrongAnswers = wrongAnswers.filter(x => x !== idxToTrack);
+triggerCelebration3D();
+}else{
+card.classList.add('answered-wrong');
+document.getElementById('opt-'+qIdx+'-'+optIdx).classList.add('wrong');
+document.getElementById('opt-'+qIdx+'-'+q.a).classList.add('correct');
+card.classList.add('shake');
+setTimeout(()=>card.classList.remove('shake'),500);
+wrongCount++;
+// نضيف لـ wrongAnswers لو مش موجود
+if(!wrongAnswers.includes(idxToTrack)) wrongAnswers.push(idxToTrack);
+}
+answeredCount++;
+updateStats();
+updateProgress();
+if(answeredCount===currentQuiz.total){
+document.getElementById('resultsBtn').style.display='block';
+setTimeout(()=>{document.getElementById('resultsBtn').scrollIntoView({behavior:'smooth',block:'center'});},300);
+}}
+
+function triggerCelebration3D(){
+const cel=document.getElementById('celebration3d');
+cel.innerHTML='';
+const emojis=['🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','🌸','⭐','🦋','......'];
+const animations=['explodeUp','flowSide','floatGentle'];
+for(let i=0;i<60;i++){
+const el=document.createElement('div');
+el.className='celeb-item';
+el.textContent=emojis[i % emojis.length];
+const leftPos=Math.random()*95;
+el.style.left=leftPos+'%';
+const size=26+Math.random()*8;
+el.style.fontSize=size+'px';
+const anim=animations[Math.floor(Math.random()*animations.length)];
+el.style.animation=`${anim} ${2.5+Math.random()*1.5}s ease-out forwards`;
+el.style.animationDelay=(Math.random()*0.4)+'s';
+el.style.opacity='0';
+cel.appendChild(el);
+}
+setTimeout(()=>{cel.innerHTML='';},4500);
+}
+
+function showResults(){
+const pct=Math.round((correctCount/currentQuiz.total)*100);
+document.getElementById('resultsScore').textContent=pct+'%';
+document.getElementById('resultsCircle').style.setProperty('--p',pct+'%');
+document.getElementById('resTotal').textContent=currentQuiz.total;
+document.getElementById('resCorrect').textContent=correctCount;
+document.getElementById('resWrong').textContent=wrongCount;
+document.getElementById('resPercent').textContent=pct+'%';
+let msg='';
+if(pct>=90)msg='🌟 أداء رائع. استمر على هذا المستوى المتميز!';
+else if(pct>=75)msg='💪 أداء جيد جداً! راجع الأسئلة اللي غلطت فيها وهتكون جاهز بالكامل.';
+else if(pct>=50)msg='📚 محتاج تراجع المحاضرة كويس. ركز على الأسئلة الغلط وحاول تفهمها قبل الامتحان.';
+else msg='⚠️ لازم تراجع المحاضرة من الأول. متستسلمش — كل مرة بتحاول بتتعلم أكتر!';
+document.getElementById('resultsMessage').textContent=msg;
+
+// إدارة الأزرار
+const reviewBtn=document.getElementById('reviewBtn');
+const backToResultsBtn=document.getElementById('backToResultsBtn');
+const restartBtn=document.getElementById('restartQuizBtn');
+
+if(isReviewMode){
+reviewBtn.style.display='none';
+backToResultsBtn.style.display='block';
+}else{
+backToResultsBtn.style.display='none';
+if(wrongAnswers.length>0){
+reviewBtn.style.display='block';
+reviewBtn.textContent=`🔄 مراجعة الأخطاء (${wrongAnswers.length} سؤال)`;
+}else{
+reviewBtn.style.display='none';
+}
+}
+restartBtn.style.display='block';
+
+showPage('resultsPage');
+}
+
+// ===== ميزة مراجعة الأخطاء =====
+function reviewWrongAnswers(){
+if(wrongAnswers.length===0){
+alert('مفيش أخطاء! أداء ممتاز 🌟');
+return;
+}
+isReviewMode=true;
+savedStats={correct:correctCount,wrong:wrongCount,answered:answeredCount};
+originalQuestions=currentQuiz.questions;
+// نفلتر الأسئلة الغلط ونضيف originalIndex
+const wrongQs=wrongAnswers.map(idx=>{
+const q=originalQuestions[idx];
+return {...q, originalIndex: idx};
+});
+currentQuiz={questions:wrongQs,total:wrongQs.length,title:currentQuiz.title.replace(' - مراجعة الأخطاء','')+' - مراجعة الأخطاء'};
+correctCount=0;wrongCount=0;answeredCount=0;
+updateStats();
+updateProgress();
+renderQuestions(wrongQs);
+document.getElementById('resultsBtn').style.display='none';
+showPage('quizPage');
+}
+
+function exitReviewMode(){
+isReviewMode=false;
+correctCount=savedStats.correct;
+wrongCount=savedStats.wrong;
+answeredCount=savedStats.answered;
+currentQuiz={questions:originalQuestions,total:originalQuestions.length,title:currentQuiz.title.replace(' - مراجعة الأخطاء','')};
+originalQuestions=null;
+savedStats=null;
+showResults();
+}
+
+// ===== Modal إعادة البدء =====
+function showRestartModal(){
+document.getElementById('restartModal').classList.add('active');
+}
+
+function closeRestartModal(){
+document.getElementById('restartModal').classList.remove('active');
+}
+
+function confirmRestart(){
+closeRestartModal();
+restartQuiz();
+}
+
+function restartQuiz(){
+correctCount=0;
+wrongCount=0;
+answeredCount=0;
+wrongAnswers=[];
+isReviewMode=false;
+originalQuestions=null;
+savedStats=null;
+renderQuestions(currentQuiz.questions);
+updateStats();
+updateProgress();
+document.getElementById('resultsBtn').style.display='none';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+createStars();
+createRays();
+createGoldParticles();
+renderMainCategories();
+</script>
+</body>
+</html>
